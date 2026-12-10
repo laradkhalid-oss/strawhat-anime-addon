@@ -1,0 +1,15 @@
+﻿{
+  "id": "org.strawhat.anime-sdk-bridge",
+  "version": "1.0.0",
+  "name": "Straw Hat Anime (via anime-sdk)",
+  "description": "Anime streams powered by anime-sdk. Supports multiple providers.",
+  "resources": ["catalog", "stream", "meta"],
+  "types": ["series", "movie"],
+  "catalogs": [
+    { "type": "series", "id": "trending", "name": "Trending Anime" },
+    { "type": "series", "id": "popular", "name": "Popular Anime" }
+  ],
+  "idPrefixes": ["anilist:"],
+  "background": "https://placehold.co/1920x1080/0a0a0a/e53935/png?text=Straw+Hat",
+  "logo": "https://placehold.co/256x256/151515/e53935/png?text=SH"
+}
