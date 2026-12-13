@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "name": "Straw Hat Extensions",
+  "extensions": [
+    {
+      "id": "org.strawhat.anime-sdk-bridge",
+      "name": "Straw Hat Anime (anime-sdk)",
+      "version": "1.0.0",
+      "description": "Anime streams powered by anime-sdk",
+      "baseUrl": "https://strawhat-anime-addon.onrender.com",
+      "manifestUrl": "https://strawhat-anime-addon.onrender.com/manifest.json"
+    }
+  ]
+}
