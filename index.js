@@ -3,22 +3,30 @@ const { addonBuilder, getRouter } = require('stremio-addon-sdk');
 const {
     HttpClient,
     AllmangaProvider,
+    AnimeParadiseProvider,
+    MegaPlayProvider,
     AnilistMeta,
     MappingClient,
 } = require('anime-sdk');
 
-// ─── 1. تهيئة anime-sdk ──────────────────────────────────────────────
+// ─── 1. تهيئة HTTP + Meta ─────────────────────────────────────────────
 const http = new HttpClient({ timeoutMs: 25000 });
 const mapping = new MappingClient(http);
 const meta = new AnilistMeta(http, { mappingClient: mapping });
-const contentProvider = new AllmangaProvider(http);
 
-// ─── 2. Manifest ─────────────────────────────────────────────────────
+// ─── 2. قائمة مزودي المحتوى (بالترتيب) ──────────────────────────────
+const contentProviders = [
+    { name: 'AnimeParadise', provider: new AnimeParadiseProvider(http) },
+    { name: 'MegaPlay', provider: new MegaPlayProvider(http) },
+    { name: 'AllManga', provider: new AllmangaProvider(http) },
+];
+
+// ─── 3. Manifest ──────────────────────────────────────────────────────
 const manifest = {
     id: 'org.strawhat.anime-sdk-bridge',
     version: '1.0.0',
     name: 'Straw Hat Anime (via anime-sdk)',
-    description: 'Anime streams powered by anime-sdk (AllManga).',
+    description: 'Anime streams powered by anime-sdk. Multi-provider fallback.',
     resources: ['catalog', 'stream', 'meta'],
     types: ['series', 'movie'],
     catalogs: [
@@ -32,14 +40,13 @@ const manifest = {
 
 const builder = new addonBuilder(manifest);
 
-// ─── 3. Catalog Handler ──────────────────────────────────────────────
+// ─── 4. Catalog Handler ───────────────────────────────────────────────
 builder.defineCatalogHandler(async (args) => {
     const { type, id } = args;
     console.log(`[CATALOG] type=${type}, id=${id}`);
     try {
         const browseType = id === 'popular' ? 'popular' : 'trending';
         const rawItems = await meta.browse(browseType, { catalogType: 'ANIME', perPage: 20 });
-        console.log(`[CATALOG] Got ${rawItems?.length || 0} items`);
 
         const metas = (rawItems || []).map((item) => {
             let urn = item.id;
@@ -57,6 +64,7 @@ builder.defineCatalogHandler(async (args) => {
             };
         });
 
+        console.log(`[CATALOG] Returning ${metas.length} metas`);
         return { metas };
     } catch (err) {
         console.error(`[CATALOG] Error: ${err.message}`);
@@ -64,49 +72,59 @@ builder.defineCatalogHandler(async (args) => {
     }
 });
 
-// ─── 4. Stream Handler ───────────────────────────────────────────────
+// ─── 5. Stream Handler (مع Fallback) ─────────────────────────────────
 builder.defineStreamHandler(async (args) => {
     const { id } = args;
     console.log(`[STREAM] id=${id}`);
+
     try {
         const parts = id.split(':');
         if (parts.length < 3) {
-            console.log(`[STREAM] Invalid ID: ${id}`);
+            console.log(`[STREAM] Invalid ID format: ${id}`);
             return { streams: [] };
         }
         const urn = `${parts[0]}:${parts[1]}`;
         const episodeNumber = parseInt(parts[2], 10);
-        console.log(`[STREAM] urn=${urn}, ep=${episodeNumber}`);
+        console.log(`[STREAM] urn=${urn}, episode=${episodeNumber}`);
 
-        const resolved = await meta.resolveStream(urn, episodeNumber, contentProvider, 'sub');
-        console.log(`[STREAM] resolved:`, JSON.stringify(resolved).substring(0, 200));
+        // ── محاولة كل مزود بالتتابع ──
+        for (const { name, provider } of contentProviders) {
+            try {
+                console.log(`[STREAM] Trying provider: ${name}...`);
+                const resolved = await meta.resolveStream(urn, episodeNumber, provider, 'sub');
 
-        if (!resolved || !resolved.url) {
-            console.log(`[STREAM] No URL`);
-            return { streams: [] };
+                if (resolved?.url) {
+                    console.log(`[STREAM] ✓ ${name} succeeded: ${resolved.quality || 'auto'}`);
+                    const stream = {
+                        title: `${name} • ${resolved.quality || 'Auto'}`,
+                        url: resolved.url,
+                        behaviorHints: resolved.url.includes('.m3u8') ? { notWebReady: true } : undefined,
+                    };
+                    if (resolved.subtitles?.length) {
+                        stream.subtitles = resolved.subtitles.map((s) => ({
+                            url: s.url,
+                            lang: s.lang || 'en',
+                        }));
+                    }
+                    return { streams: [stream] };
+                }
+                console.log(`[STREAM] ✗ ${name} returned no URL`);
+            } catch (err) {
+                console.log(`[STREAM] ✗ ${name} failed: ${err.message}`);
+            }
         }
 
-        const stream = {
-            title: `${resolved.quality || 'Auto'}${resolved.subtitles?.length ? ' (Sub)' : ''}`,
-            url: resolved.url,
-            behaviorHints: resolved.url.includes('.m3u8') ? { notWebReady: true } : undefined,
-        };
-
-        if (resolved.subtitles?.length) {
-            stream.subtitles = resolved.subtitles.map((s) => ({ url: s.url, lang: s.lang || 'en' }));
-        }
-
-        return { streams: [stream] };
+        console.log(`[STREAM] All providers failed for ${urn} ep ${episodeNumber}`);
+        return { streams: [] };
     } catch (err) {
-        console.error(`[STREAM] Error: ${err.message}`);
+        console.error(`[STREAM] Top-level error: ${err.message}`);
         return { streams: [] };
     }
 });
 
-// ─── 5. Meta Handler ────────────────────────────────────────────────
+// ─── 6. Meta Handler ─────────────────────────────────────────────────
 builder.defineMetaHandler(async (args) => {
     const { id } = args;
-    console.log(`[META] id=${id}`);
     try {
         const info = await meta.fetchMediaInfo(id);
         if (!info) return { meta: null };
@@ -123,46 +141,37 @@ builder.defineMetaHandler(async (args) => {
             },
         };
     } catch (err) {
-        console.error(`[META] Error: ${err.message}`);
         return { meta: null };
     }
 });
 
-// ─── 6. Express app + getRouter (الإصلاح الحاسم) ───────────────────
+// ─── 7. Express + getRouter ──────────────────────────────────────────
 const app = express();
 const addonInterface = builder.getInterface();
 
-// Debug endpoint (يجب تسجيله قبل getRouter)
+// نقطة تشخيصية
 app.get('/debug', async (req, res) => {
     const results = { timestamp: new Date().toISOString(), tests: {} };
-
     try {
         const items = await meta.browse('trending', { catalogType: 'ANIME', perPage: 3 });
-        results.tests.browse = {
-            status: 'success',
-            count: items?.length || 0,
-            sample: items?.[0] ? { id: items[0].id, title: items[0].title } : null,
-        };
+        results.tests.browse = { status: 'success', count: items?.length || 0 };
     } catch (e) {
         results.tests.browse = { status: 'error', message: e.message };
     }
-
-    try {
-        const stream = await meta.resolveStream('anilist:16498', 1, contentProvider, 'sub');
-        results.tests.resolveStream = {
-            status: 'success',
-            hasUrl: !!stream?.url,
-            quality: stream?.quality,
-            subtitles: stream?.subtitles?.length || 0,
-        };
-    } catch (e) {
-        results.tests.resolveStream = { status: 'error', message: e.message };
+    for (const { name, provider } of contentProviders) {
+        try {
+            const stream = await meta.resolveStream('anilist:16498', 1, provider, 'sub');
+            results.tests[`resolveStream_${name}`] = {
+                status: 'success',
+                hasUrl: !!stream?.url,
+            };
+        } catch (e) {
+            results.tests[`resolveStream_${name}`] = { status: 'error', message: e.message };
+        }
     }
-
     res.json(results);
 });
 
-// ✅ الإصلاح: استخدام getRouter بدلاً من .middleware
 app.use(getRouter(addonInterface));
 
 const port = process.env.PORT || 7000;
