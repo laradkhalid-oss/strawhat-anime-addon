@@ -1,4 +1,5 @@
-const { addonBuilder, serveHTTP } = require('stremio-addon-sdk');
+const express = require('express');
+const { addonBuilder, getRouter } = require('stremio-addon-sdk');
 const {
     HttpClient,
     AllmangaProvider,
@@ -6,12 +7,13 @@ const {
     MappingClient,
 } = require('anime-sdk');
 
-// ─── التهيئة ──────────────────────────────────────────────────────────
+// ─── 1. تهيئة anime-sdk ──────────────────────────────────────────────
 const http = new HttpClient({ timeoutMs: 25000 });
 const mapping = new MappingClient(http);
 const meta = new AnilistMeta(http, { mappingClient: mapping });
 const contentProvider = new AllmangaProvider(http);
 
+// ─── 2. Manifest ─────────────────────────────────────────────────────
 const manifest = {
     id: 'org.strawhat.anime-sdk-bridge',
     version: '1.0.0',
@@ -30,22 +32,18 @@ const manifest = {
 
 const builder = new addonBuilder(manifest);
 
-// ─── معالج الكتالوج (مع سجلات) ──────────────────────────────────────
+// ─── 3. Catalog Handler ──────────────────────────────────────────────
 builder.defineCatalogHandler(async (args) => {
     const { type, id } = args;
-    console.log(`[CATALOG] Request: type=${type}, id=${id}`);
+    console.log(`[CATALOG] type=${type}, id=${id}`);
     try {
         const browseType = id === 'popular' ? 'popular' : 'trending';
         const rawItems = await meta.browse(browseType, { catalogType: 'ANIME', perPage: 20 });
-        console.log(`[CATALOG] Raw items count: ${rawItems?.length || 0}`);
-        if (rawItems?.[0]) {
-            console.log(`[CATALOG] First item sample:`, JSON.stringify(rawItems[0], null, 2));
-        }
+        console.log(`[CATALOG] Got ${rawItems?.length || 0} items`);
 
         const metas = (rawItems || []).map((item) => {
-            // محاولة استخراج URN بشكل صحيح
             let urn = item.id;
-            if (!urn && item.idMal) urn = `mal:${item.idMal}`;
+            if (!urn && item.idMal) urn = `mal:anime:${item.idMal}`;
             if (!urn && item.anilistId) urn = `anilist:${item.anilistId}`;
             if (!urn) urn = `anilist:${item.id || 0}`;
 
@@ -59,38 +57,32 @@ builder.defineCatalogHandler(async (args) => {
             };
         });
 
-        console.log(`[CATALOG] Returning ${metas.length} metas`);
         return { metas };
     } catch (err) {
-        console.error(`[CATALOG] Error: ${err.message}`, err.stack);
+        console.error(`[CATALOG] Error: ${err.message}`);
         return { metas: [] };
     }
 });
 
-// ─── معالج البث (مع سجلات) ───────────────────────────────────────────
+// ─── 4. Stream Handler ───────────────────────────────────────────────
 builder.defineStreamHandler(async (args) => {
-    const { id, type } = args;
-    console.log(`[STREAM] Request: id=${id}, type=${type}`);
-
+    const { id } = args;
+    console.log(`[STREAM] id=${id}`);
     try {
         const parts = id.split(':');
         if (parts.length < 3) {
-            console.log(`[STREAM] Invalid ID format (need prefix:animeId:episode): ${id}`);
+            console.log(`[STREAM] Invalid ID: ${id}`);
             return { streams: [] };
         }
-
         const urn = `${parts[0]}:${parts[1]}`;
         const episodeNumber = parseInt(parts[2], 10);
-        console.log(`[STREAM] Parsed: urn=${urn}, episode=${episodeNumber}`);
+        console.log(`[STREAM] urn=${urn}, ep=${episodeNumber}`);
 
-        // محاولة resolveStream
-        console.log(`[STREAM] Calling meta.resolveStream(${urn}, ${episodeNumber}, allmanga, 'sub')...`);
         const resolved = await meta.resolveStream(urn, episodeNumber, contentProvider, 'sub');
-
-        console.log(`[STREAM] resolveStream returned:`, JSON.stringify(resolved, null, 2));
+        console.log(`[STREAM] resolved:`, JSON.stringify(resolved).substring(0, 200));
 
         if (!resolved || !resolved.url) {
-            console.log(`[STREAM] No valid URL in resolved object`);
+            console.log(`[STREAM] No URL`);
             return { streams: [] };
         }
 
@@ -101,34 +93,26 @@ builder.defineStreamHandler(async (args) => {
         };
 
         if (resolved.subtitles?.length) {
-            stream.subtitles = resolved.subtitles.map((sub) => ({
-                url: sub.url,
-                lang: sub.lang || 'en',
-            }));
+            stream.subtitles = resolved.subtitles.map((s) => ({ url: s.url, lang: s.lang || 'en' }));
         }
 
-        console.log(`[STREAM] Returning stream:`, JSON.stringify(stream, null, 2));
         return { streams: [stream] };
     } catch (err) {
-        console.error(`[STREAM] Error: ${err.message}`, err.stack);
+        console.error(`[STREAM] Error: ${err.message}`);
         return { streams: [] };
     }
 });
 
-// ─── معالج الميتا (مع سجلات) ────────────────────────────────────────
+// ─── 5. Meta Handler ────────────────────────────────────────────────
 builder.defineMetaHandler(async (args) => {
     const { id } = args;
-    console.log(`[META] Request: id=${id}`);
+    console.log(`[META] id=${id}`);
     try {
         const info = await meta.fetchMediaInfo(id);
-        if (!info) {
-            console.log(`[META] fetchMediaInfo returned null`);
-            return { meta: null };
-        }
-        console.log(`[META] Found: ${info.title?.english || info.title?.romaji}`);
+        if (!info) return { meta: null };
         return {
             meta: {
-                id: id,
+                id,
                 type: 'series',
                 name: info.title?.english || info.title?.romaji || info.title?.native,
                 poster: info.coverImage?.extraLarge || info.coverImage?.large,
@@ -139,43 +123,35 @@ builder.defineMetaHandler(async (args) => {
             },
         };
     } catch (err) {
-        console.error(`[META] Error: ${err.message}`, err.stack);
+        console.error(`[META] Error: ${err.message}`);
         return { meta: null };
     }
 });
 
-// ─── نقطة نهاية تشخيصية جديدة ──────────────────────────────────────
-const express = require('express');
+// ─── 6. Express app + getRouter (الإصلاح الحاسم) ───────────────────
 const app = express();
+const addonInterface = builder.getInterface();
 
+// Debug endpoint (يجب تسجيله قبل getRouter)
 app.get('/debug', async (req, res) => {
     const results = { timestamp: new Date().toISOString(), tests: {} };
 
-    // Test 1: browse
     try {
-        results.tests.browse = { status: 'running' };
         const items = await meta.browse('trending', { catalogType: 'ANIME', perPage: 3 });
         results.tests.browse = {
             status: 'success',
             count: items?.length || 0,
-            sample: items?.[0] ? {
-                id: items[0].id,
-                idMal: items[0].idMal,
-                title: items[0].title,
-            } : null,
+            sample: items?.[0] ? { id: items[0].id, title: items[0].title } : null,
         };
     } catch (e) {
         results.tests.browse = { status: 'error', message: e.message };
     }
 
-    // Test 2: resolveStream for Attack on Titan ep 1
     try {
-        results.tests.resolveStream = { status: 'running' };
         const stream = await meta.resolveStream('anilist:16498', 1, contentProvider, 'sub');
         results.tests.resolveStream = {
             status: 'success',
             hasUrl: !!stream?.url,
-            url: stream?.url ? stream.url.substring(0, 100) + '...' : null,
             quality: stream?.quality,
             subtitles: stream?.subtitles?.length || 0,
         };
@@ -186,9 +162,12 @@ app.get('/debug', async (req, res) => {
     res.json(results);
 });
 
-// دمج express مع Stremio SDK
-app.use(builder.getInterface().middleware);
-app.listen(process.env.PORT || 7000, () => {
-    console.log(`✅ Addon running at http://127.0.0.1:${process.env.PORT || 7000}/manifest.json`);
-    console.log(`🔍 Debug endpoint: http://127.0.0.1:${process.env.PORT || 7000}/debug`);
+// ✅ الإصلاح: استخدام getRouter بدلاً من .middleware
+app.use(getRouter(addonInterface));
+
+const port = process.env.PORT || 7000;
+app.listen(port, () => {
+    console.log(`✅ Addon running on port ${port}`);
+    console.log(`📋 Manifest: http://localhost:${port}/manifest.json`);
+    console.log(`🔍 Debug:    http://localhost:${port}/debug`);
 });
