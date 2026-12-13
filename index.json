@@ -3,12 +3,12 @@
   "name": "My Extensions",
   "extensions": [
     {
-      "id": "animflv-stremio-addon",
-      "name": "AnimeFLV",
-      "version": "1.6.0",
-      "description": "Anime streams from AnimeFLV",
-      "baseUrl": "https://pigamer37.alwaysdata.net",
-      "manifestUrl": "https://pigamer37.alwaysdata.net/manifest.json"
+      "id": "com.linvo.cinemeta",
+      "name": "Cinemeta (Movies & Series)",
+      "version": "3.0.0",
+      "description": "Official Stremio catalog",
+      "baseUrl": "https://v3-cinemeta.strem.io",
+      "manifestUrl": "https://v3-cinemeta.strem.io/manifest.json"
     }
   ]
 }
