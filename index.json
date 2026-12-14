@@ -4,11 +4,19 @@
   "extensions": [
     {
       "id": "com.linvo.cinemeta",
-      "name": "Cinemeta (Movies & Series)",
-      "version": "3.0.0",
+      "name": "Cinemeta (Catalog & Meta)",
+      "version": "3.0.14",
       "description": "Official Stremio catalog",
       "baseUrl": "https://v3-cinemeta.strem.io",
       "manifestUrl": "https://v3-cinemeta.strem.io/manifest.json"
+    },
+    {
+      "id": "org.strawhat.demo-stream",
+      "name": "Straw Hat Demo Stream",
+      "version": "1.0.0",
+      "description": "Test video stream provider",
+      "baseUrl": "https://strawhat-anime-addon.onrender.com",
+      "manifestUrl": "https://strawhat-anime-addon.onrender.com/manifest.json"
     }
   ]
 }
