@@ -8,7 +8,8 @@ const manifest = {
     description: 'Provides direct sample video streams for testing.',
     resources: ['stream'],
     types: ['movie', 'series'],
-    idPrefixes: ['tt', 'anilist:'], // يقبل معرفات Cinemeta (tt) و AniList
+    catalogs: [], // ✅ إلزامي لمكتبة Stremio SDK
+    idPrefixes: ['tt', 'anilist:'],
 };
 
 const builder = new addonBuilder(manifest);
@@ -16,7 +17,6 @@ const builder = new addonBuilder(manifest);
 builder.defineStreamHandler(async (args) => {
     console.log(`[STREAM] Request: type=${args.type}, id=${args.id}`);
     
-    // إرجاع فيديو MP4 تجريبي مباشر لأي طلب
     return {
         streams: [
             {
