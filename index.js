@@ -5,10 +5,10 @@ const manifest = {
     id: 'org.strawhat.demo-stream',
     version: '1.0.0',
     name: 'Straw Hat Demo Stream',
-    description: 'Provides direct sample video streams for testing.',
+    description: 'Provides direct sample HLS streams for testing.',
     resources: ['stream'],
     types: ['movie', 'series'],
-    catalogs: [], // ✅ إلزامي لمكتبة Stremio SDK
+    catalogs: [],
     idPrefixes: ['tt', 'anilist:'],
 };
 
@@ -20,8 +20,8 @@ builder.defineStreamHandler(async (args) => {
     return {
         streams: [
             {
-                title: '🎬 تجربة البث المباشر (Big Buck Bunny 1080p)',
-                url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4'
+                title: '🎬 Big Buck Bunny (HLS Test Stream)',
+                url: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'
             }
         ]
     };
