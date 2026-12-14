@@ -11,28 +11,28 @@
       "manifestUrl": "https://v3-cinemeta.strem.io/manifest.json"
     },
     {
-      "id": "com.linvo.animekitsu",
-      "name": "Anime Kitsu",
+      "id": "com.nuviostreams.addon",
+      "name": "Nuvio Streams",
       "version": "1.0.0",
-      "description": "Anime catalog based on Kitsu database",
-      "baseUrl": "https://anime-kitsu.strem.fun",
-      "manifestUrl": "https://anime-kitsu.strem.fun/manifest.json"
-    },
-    {
-      "id": "org.animestream.addon",
-      "name": "AnimeStream",
-      "version": "1.0.0",
-      "description": "Streams anime from multiple HTTP sources",
-      "baseUrl": "https://animestream-addon.keypop3750.workers.dev",
-      "manifestUrl": "https://animestream-addon.keypop3750.workers.dev/manifest.json"
+      "description": "Direct HTTP streams for movies and TV shows",
+      "baseUrl": "https://nuviostreams.hayd.uk",
+      "manifestUrl": "https://nuviostreams.hayd.uk/manifest.json"
     },
     {
       "id": "org.animeflv.addon",
       "name": "AnimeFLV",
       "version": "1.0.0",
-      "description": "Streams from AnimeFLV, TioAnime, JKAnime, etc.",
+      "description": "Anime streams from AnimeFLV, TioAnime, JKAnime",
       "baseUrl": "https://pigamer37.alwaysdata.net",
       "manifestUrl": "https://pigamer37.alwaysdata.net/manifest.json"
+    }
+{
+      "id": "org.flickystream.addon",
+      "name": "Flix-Streams",
+      "version": "1.1.25",
+      "description": "Movies, series, anime, live TV, sports, 4K/REMUX sources, and built-in subtitles.",
+      "baseUrl": "https://flixnest.app/flix-streams",
+      "manifestUrl": "https://flixnest.app/flix-streams/manifest.json"
     }
   ]
 }
