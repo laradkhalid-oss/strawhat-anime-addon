@@ -38,7 +38,7 @@
       "id": "org.novastreams.addon",
       "name": "Nova Streams",
       "version": "1.0.0",
-      "description": "Free HTTP streams (no debrid/VPN needed)",
+      "description": "Free HTTP streams (no debrid or VPN needed)",
       "baseUrl": "https://nova-streamz.vercel.app",
       "manifestUrl": "https://nova-streamz.vercel.app/manifest.json"
     },
@@ -51,16 +51,16 @@
       "manifestUrl": "https://addon.notorrent2.workers.dev/manifest.json"
     },
     {
-      "id": "org.streamvix.addon",
-      "name": "StreamViX",
-      "version": "1.0.0",
-      "description": "Extracts streams from Italian streaming sites",
-      "baseUrl": "https://streamvix.hayd.uk",
-      "manifestUrl": "https://streamvix.hayd.uk/manifest.json"
+      "id": "org.flixstreams.addon",
+      "name": "Flix-Streams",
+      "version": "1.1.25",
+      "description": "Movies, series, anime and 4K HTTP streams",
+      "baseUrl": "https://flixnest.app/flix-streams",
+      "manifestUrl": "https://flixnest.app/flix-streams/manifest.json"
     },
     {
       "id": "org.animeflv.addon",
-      "name": "AnimeFLV (AnimES)",
+      "name": "AnimeFLV",
       "version": "1.0.0",
       "description": "Anime streams from AnimeFLV, TioAnime, JKAnime",
       "baseUrl": "https://pigamer37.alwaysdata.net",
@@ -75,12 +75,12 @@
       "manifestUrl": "https://animestream-addon.keypop3750.workers.dev/manifest.json"
     },
     {
-      "id": "com.hdhub.addon",
-      "name": "HDHub",
+      "id": "org.streamvix.addon",
+      "name": "StreamViX",
       "version": "1.0.0",
-      "description": "Direct links for movies and series",
-      "baseUrl": "https://izlelan.com",
-      "manifestUrl": "https://izlelan.com/manifest.json"
+      "description": "Extracts streams from streaming sites",
+      "baseUrl": "https://streamvix.hayd.uk",
+      "manifestUrl": "https://streamvix.hayd.uk/manifest.json"
     }
   ]
 }
