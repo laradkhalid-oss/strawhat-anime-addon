@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "name": "My Extensions",
+  "name": "Straw Hat Extensions",
   "extensions": [
     {
       "id": "com.linvo.cinemeta",
       "name": "Cinemeta",
       "version": "3.0.14",
-      "description": "Official Stremio catalog",
+      "description": "Official Stremio catalog (Movies & Series)",
       "baseUrl": "https://v3-cinemeta.strem.io",
       "manifestUrl": "https://v3-cinemeta.strem.io/manifest.json"
     },
@@ -14,7 +14,7 @@
       "id": "com.linvo.animekitsu",
       "name": "Anime Kitsu",
       "version": "1.0.0",
-      "description": "Anime catalog based on Kitsu database",
+      "description": "Anime catalog based on Kitsu",
       "baseUrl": "https://anime-kitsu.strem.fun",
       "manifestUrl": "https://anime-kitsu.strem.fun/manifest.json"
     },
@@ -38,7 +38,7 @@
       "id": "org.novastreams.addon",
       "name": "Nova Streams",
       "version": "1.0.0",
-      "description": "Free HTTP streams (no debrid or VPN needed)",
+      "description": "Free HTTP streams (no debrid)",
       "baseUrl": "https://nova-streamz.vercel.app",
       "manifestUrl": "https://nova-streamz.vercel.app/manifest.json"
     },
@@ -46,21 +46,21 @@
       "id": "org.notorrent.addon",
       "name": "NoTorrent",
       "version": "2.7.0",
-      "description": "Direct streams without torrents or accounts",
+      "description": "Direct streams without torrents",
       "baseUrl": "https://addon.notorrent2.workers.dev",
       "manifestUrl": "https://addon.notorrent2.workers.dev/manifest.json"
     },
     {
-      "id": "org.flixstreams.addon",
-      "name": "Flix-Streams",
-      "version": "1.1.25",
-      "description": "Movies, series, anime and 4K HTTP streams",
-      "baseUrl": "https://flixnest.app/flix-streams",
-      "manifestUrl": "https://flixnest.app/flix-streams/manifest.json"
+      "id": "org.streamvix.addon",
+      "name": "StreamViX",
+      "version": "1.0.0",
+      "description": "Streams from Italian sites (movies, anime, sports)",
+      "baseUrl": "https://streamvix.hayd.uk",
+      "manifestUrl": "https://streamvix.hayd.uk/manifest.json"
     },
     {
       "id": "org.animeflv.addon",
-      "name": "AnimeFLV",
+      "name": "AnimeFLV (AnimES)",
       "version": "1.0.0",
       "description": "Anime streams from AnimeFLV, TioAnime, JKAnime",
       "baseUrl": "https://pigamer37.alwaysdata.net",
@@ -75,12 +75,164 @@
       "manifestUrl": "https://animestream-addon.keypop3750.workers.dev/manifest.json"
     },
     {
-      "id": "org.streamvix.addon",
-      "name": "StreamViX",
+      "id": "org.flixstreams.addon",
+      "name": "Flix-Streams",
+      "version": "1.1.25",
+      "description": "Movies, series, anime, 4K HTTP streams",
+      "baseUrl": "https://flixnest.app/flix-streams",
+      "manifestUrl": "https://flixnest.app/flix-streams/manifest.json"
+    },
+    {
+      "id": "org.mediafusion.addon",
+      "name": "MediaFusion",
       "version": "1.0.0",
-      "description": "Extracts streams from streaming sites",
-      "baseUrl": "https://streamvix.hayd.uk",
-      "manifestUrl": "https://streamvix.hayd.uk/manifest.json"
+      "description": "Movies, series, live TV, sports (HTTP)",
+      "baseUrl": "https://mediafusion.elfhosted.com",
+      "manifestUrl": "https://mediafusion.elfhosted.com/manifest.json"
+    },
+    {
+      "id": "org.aiostreams.addon",
+      "name": "AIOStreams",
+      "version": "1.0.0",
+      "description": "Aggregates multiple stream sources",
+      "baseUrl": "https://aiostreamsfortheweebsstable.midnightignite.me",
+      "manifestUrl": "https://aiostreamsfortheweebsstable.midnightignite.me/stremio/manifest.json"
+    },
+    {
+      "id": "org.aiometadata.addon",
+      "name": "AIOMetadata",
+      "version": "1.0.0",
+      "description": "Enhanced metadata (TMDB/TVDB)",
+      "baseUrl": "https://aiometadatafortheweebs.midnightignite.me",
+      "manifestUrl": "https://aiometadatafortheweebs.midnightignite.me/manifest.json"
+    },
+    {
+      "id": "org.tmdb.addon",
+      "name": "TMDB",
+      "version": "1.0.0",
+      "description": "The Movie Database metadata",
+      "baseUrl": "https://tmdb.strem.fun",
+      "manifestUrl": "https://tmdb.strem.fun/manifest.json"
+    },
+    {
+      "id": "org.animeo.addon",
+      "name": "Animeo",
+      "version": "1.0.0",
+      "description": "Anime with AniList sync",
+      "baseUrl": "https://animeo-beta.vercel.app",
+      "manifestUrl": "https://animeo-beta.vercel.app/manifest.json"
+    },
+    {
+      "id": "org.mal.addon",
+      "name": "MAL Addon",
+      "version": "1.0.0",
+      "description": "MyAnimeList catalog",
+      "baseUrl": "https://mal-stremio-addon.onrender.com",
+      "manifestUrl": "https://mal-stremio-addon.onrender.com/manifest.json"
+    },
+    {
+      "id": "org.kitsu.addon",
+      "name": "Kitsu Catalog",
+      "version": "1.0.0",
+      "description": "Kitsu anime catalog",
+      "baseUrl": "https://kitsu.strem.fun",
+      "manifestUrl": "https://kitsu.strem.fun/manifest.json"
+    },
+    {
+      "id": "org.anilist.addon",
+      "name": "AniList Catalog",
+      "version": "1.0.0",
+      "description": "AniList anime catalog",
+      "baseUrl": "https://anilist.strem.fun",
+      "manifestUrl": "https://anilist.strem.fun/manifest.json"
+    },
+    {
+      "id": "org.anidb.addon",
+      "name": "AniDB Catalog",
+      "version": "1.0.0",
+      "description": "AniDB anime catalog",
+      "baseUrl": "https://anidb.strem.fun",
+      "manifestUrl": "https://anidb.strem.fun/manifest.json"
+    },
+    {
+      "id": "org.penguplay.addon",
+      "name": "PenguPlay",
+      "version": "1.0.0",
+      "description": "Free HTTP streams (4K, regional)",
+      "baseUrl": "https://pengu.uk",
+      "manifestUrl": "https://pengu.uk/manifest.json"
+    },
+    {
+      "id": "org.mammamia.addon",
+      "name": "MammaMia",
+      "version": "1.0.0",
+      "description": "Italian movies, series, anime (HTTP)",
+      "baseUrl": "https://mammamia.strem.fun",
+      "manifestUrl": "https://mammamia.strem.fun/manifest.json"
+    },
+    {
+      "id": "org.watchio.addon",
+      "name": "Watchio Live TV",
+      "version": "1.0.0",
+      "description": "Live TV channels (filter by country)",
+      "baseUrl": "https://watchio.live-tv",
+      "manifestUrl": "https://watchio.live-tv/manifest.json"
+    },
+    {
+      "id": "org.ftv.addon",
+      "name": "FTV Channels",
+      "version": "1.0.0",
+      "description": "High-stability live channels",
+      "baseUrl": "https://ftv-stremio.surge.sh",
+      "manifestUrl": "https://ftv-stremio.surge.sh/manifest.json"
+    },
+    {
+      "id": "org.usatv.addon",
+      "name": "USA Live TV",
+      "version": "1.0.0",
+      "description": "180+ US channels (ESPN, CNN, etc.)",
+      "baseUrl": "https://848b3516657c-usatv.baby-beamup.club",
+      "manifestUrl": "https://848b3516657c-usatv.baby-beamup.club/manifest.json"
+    },
+    {
+      "id": "org.marvel.addon",
+      "name": "MCU Addon",
+      "version": "1.0.0",
+      "description": "Marvel Cinematic Universe chronological lists",
+      "baseUrl": "https://addon-marvel.onrender.com",
+      "manifestUrl": "https://addon-marvel.onrender.com/manifest.json"
+    },
+    {
+      "id": "org.dc.addon",
+      "name": "DC Universe",
+      "version": "1.0.0",
+      "description": "DC movies and series collections",
+      "baseUrl": "https://addon-dc-cq85.onrender.com",
+      "manifestUrl": "https://addon-dc-cq85.onrender.com/manifest.json"
+    },
+    {
+      "id": "org.jamovies.addon",
+      "name": "JaMovies",
+      "version": "1.0.0",
+      "description": "Movies and TV series (Asian + anime)",
+      "baseUrl": "https://jamovies.vercel.app",
+      "manifestUrl": "https://jamovies.vercel.app/manifest.json"
+    },
+    {
+      "id": "org.stremify.addon",
+      "name": "Stremify",
+      "version": "1.0.0",
+      "description": "Multi-source streaming via movie-web providers",
+      "baseUrl": "https://stremify.vercel.app",
+      "manifestUrl": "https://stremify.vercel.app/manifest.json"
+    },
+    {
+      "id": "org.xtremio.addon",
+      "name": "xTremio",
+      "version": "1.0.0",
+      "description": "Anime, Asian drama, movies, series (HTTP)",
+      "baseUrl": "https://xtremio-stremio-addon.vercel.app",
+      "manifestUrl": "https://xtremio-stremio-addon.vercel.app/manifest.json"
     }
   ]
 }
