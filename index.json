@@ -1,4 +1,37 @@
 {
+  "id": "org.nuviostreams.addon",
+  "name": "Nuvio Streams",
+  "version": "1.0.0",
+  "description": "Direct HTTP streams for movies and TV shows",
+  "baseUrl": "https://nuviostreams.hayd.uk",
+  "manifestUrl": "https://nuviostreams.hayd.uk/manifest.json"
+},
+{
+  "id": "org.flixstreams.addon",
+  "name": "Flix-Streams",
+  "version": "1.1.25",
+  "description": "Movies, series, anime, 4K HTTP streams",
+  "baseUrl": "https://flixnest.app/flix-streams",
+  "manifestUrl": "https://flixnest.app/flix-streams/manifest.json"
+},
+{
+  "id": "org.webstreamr.addon",
+  "name": "WebStreamr",
+  "version": "1.0.0",
+  "description": "HTTP streams from streaming websites",
+  "baseUrl": "https://webstreamr.hayd.uk",
+  "manifestUrl": "https://webstreamr.hayd.uk/manifest.json"
+},
+{
+  "id": "org.aiostreams.addon",
+  "name": "AIOStreams",
+  "version": "1.0.0",
+  "description": "Aggregates multiple stream sources",
+  "baseUrl": "https://aiostreamsfortheweebsstable.midnightignite.me",
+  "manifestUrl": "https://aiostreamsfortheweebsstable.midnightignite.me/stremio/manifest.json"
+}
+
+{
   "version": 1,
   "name": "Straw Hat Extensions",
   "extensions": [
