@@ -3,6 +3,14 @@
   "name": "Straw Hat — Anime Extensions",
   "extensions": [
     {
+      "id": "com.linvo.cinemeta",
+      "name": "Cinemeta",
+      "version": "3.0.14",
+      "description": "Official Stremio catalog (anime via Animation filter)",
+      "baseUrl": "https://v3-cinemeta.strem.io",
+      "manifestUrl": "https://v3-cinemeta.strem.io/manifest.json"
+    },
+    {
       "id": "com.linvo.animekitsu",
       "name": "Anime Kitsu",
       "version": "1.0.0",
@@ -70,7 +78,7 @@
       "id": "org.nuviostreams.addon",
       "name": "Nuvio Streams",
       "version": "1.0.0",
-      "description": "Direct HTTP streams for movies and TV shows (anime support)",
+      "description": "Direct HTTP streams for movies and TV shows (works with tt:IDs)",
       "baseUrl": "https://nuviostreams.hayd.uk",
       "manifestUrl": "https://nuviostreams.hayd.uk/manifest.json"
     },
@@ -86,7 +94,7 @@
       "id": "org.aiostreams.addon",
       "name": "AIOStreams",
       "version": "1.0.0",
-      "description": "Aggregates multiple stream sources (anime support)",
+      "description": "Aggregates multiple stream sources (works with tt:IDs)",
       "baseUrl": "https://aiostreamsfortheweebsstable.midnightignite.me",
       "manifestUrl": "https://aiostreamsfortheweebsstable.midnightignite.me/stremio/manifest.json"
     },
@@ -94,7 +102,7 @@
       "id": "org.webstreamr.addon",
       "name": "WebStreamr",
       "version": "1.0.0",
-      "description": "HTTP streams from streaming websites (anime support)",
+      "description": "HTTP streams from streaming websites",
       "baseUrl": "https://webstreamr.hayd.uk",
       "manifestUrl": "https://webstreamr.hayd.uk/manifest.json"
     },
@@ -102,7 +110,7 @@
       "id": "org.novastreams.addon",
       "name": "Nova Streams",
       "version": "1.0.0",
-      "description": "Free HTTP streams (anime support)",
+      "description": "Free HTTP streams",
       "baseUrl": "https://nova-streamz.vercel.app",
       "manifestUrl": "https://nova-streamz.vercel.app/manifest.json"
     },
@@ -110,7 +118,7 @@
       "id": "org.notorrent.addon",
       "name": "NoTorrent",
       "version": "2.7.0",
-      "description": "Direct streams without torrents (anime support)",
+      "description": "Direct streams without torrents",
       "baseUrl": "https://addon.notorrent2.workers.dev",
       "manifestUrl": "https://addon.notorrent2.workers.dev/manifest.json"
     },
@@ -118,7 +126,7 @@
       "id": "org.streamvix.addon",
       "name": "StreamViX",
       "version": "1.0.0",
-      "description": "Streams from streaming sites (anime + IT content)",
+      "description": "Streams from streaming sites (movies, anime)",
       "baseUrl": "https://streamvix.hayd.uk",
       "manifestUrl": "https://streamvix.hayd.uk/manifest.json"
     }
