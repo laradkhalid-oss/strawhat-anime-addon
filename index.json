@@ -1,11 +1,11 @@
 {
-  "version": "1.0.0",
+  "version": 1,
   "name": "Straw Hat Anime Addons",
   "addons": [
     {
       "id": "anime-kitsu",
       "name": "Anime Kitsu",
-      "version": "1.0.0",
+      "version": 1,
       "type": "web",
       "description": "فهرس الأنمي الأساسي: كتالوجات مخصصة، تصنيفات (الأعلى تقييمًا، الأكثر شعبية، الرائج)، ودعم كامل لمعرّفات kitsu:ID.",
       "manifestUrl": "https://anime-kitsu.strem.fun/manifest.json",
@@ -14,7 +14,7 @@
     {
       "id": "aiostreams",
       "name": "AIOStreams",
-      "version": "1.0.0",
+      "version": 1,
       "type": "web",
       "description": "محرك البث الشامل: يجمع نتائج Torrentio و Comet و MediaFusion في قائمة واحدة نظيفة، ويدعم مصادر أنمي متخصصة (AnimeTosho، SeaDex، NekoBT).",
       "manifestUrl": "https://aiostreams.elfhosted.com/stremio/manifest.json",
@@ -23,7 +23,7 @@
     {
       "id": "comet",
       "name": "Comet",
-      "version": "1.0.0",
+      "version": 1,
       "type": "web",
       "description": "مصدر بث سريع وخفيف يدعم معرّفات Kitsu بشكل أصيل، ويعمل كشريك مثالي لـ Anime Kitsu.",
       "manifestUrl": "https://comet.feels.legal/manifest.json",
@@ -32,7 +32,7 @@
     {
       "id": "mediafusion",
       "name": "MediaFusion",
-      "version": "1.0.0",
+      "version": 1,
       "type": "web",
       "description": "مصدر بث واسع يغطي المحتوى غير الإنجليزي (أنمي مدبلج/مترجم بلغات أخرى) ويجمع من Nyaa و AnimeTosho و SubsPlease.",
       "manifestUrl": "https://mediafusion.elfhosted.com/manifest.json",
@@ -41,7 +41,7 @@
     {
       "id": "torrentio",
       "name": "Torrentio",
-      "version": "1.0.0",
+      "version": 1,
       "type": "web",
       "description": "مصدر التورنت الكلاسيكي الموثوق: يدعم Kitsu IDs بشكل كامل ولديه مزودون متخصصون للأنمي (NyaaSi، AnimeTosho، AniDex).",
       "manifestUrl": "https://torrentio.strem.fun/manifest.json",
@@ -50,7 +50,7 @@
     {
       "id": "absolute-cinema",
       "name": "Absolute Cinema",
-      "version": "1.0.0",
+      "version": 1,
       "type": "web",
       "description": "إضافة متخصصة لأفلام 3D: تدعم تخطيطات SBS و OU مع كشف وتصنيف وفلترة مخصصة، بالإضافة إلى كتالوجات أنمي Kitsu/AniList ومصادر تورنت و Debrid واسعة.",
       "manifestUrl": "https://absolute-cinema.strem.fun/manifest.json",
