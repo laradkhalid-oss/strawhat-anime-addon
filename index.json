@@ -6,7 +6,7 @@
       "id": "anime-kitsu",
       "name": "Anime Kitsu",
       "version": "1.0.0",
-      "description": "فهرس الأنمي الأساسي ودعم kitsu:ID",
+      "description": "Core anime catalog with kitsu:ID support",
       "baseUrl": "https://anime-kitsu.strem.fun",
       "manifestUrl": "https://anime-kitsu.strem.fun/manifest.json"
     },
@@ -14,7 +14,7 @@
       "id": "aiostreams",
       "name": "AIOStreams",
       "version": "1.0.0",
-      "description": "محرك البث الشامل للأنمي",
+      "description": "Comprehensive stream aggregator for anime",
       "baseUrl": "https://aiostreams.elfhosted.com/stremio",
       "manifestUrl": "https://aiostreams.elfhosted.com/stremio/manifest.json"
     },
@@ -22,7 +22,7 @@
       "id": "comet",
       "name": "Comet",
       "version": "1.0.0",
-      "description": "مصدر بث سريع يدعم Kitsu IDs",
+      "description": "Fast stream source supporting Kitsu IDs",
       "baseUrl": "https://comet.feels.legal",
       "manifestUrl": "https://comet.feels.legal/manifest.json"
     },
@@ -30,7 +30,7 @@
       "id": "mediafusion",
       "name": "MediaFusion",
       "version": "1.0.0",
-      "description": "مصدر بث واسع للغات المختلفة",
+      "description": "Broad multi-language stream source",
       "baseUrl": "https://mediafusion.elfhosted.com",
       "manifestUrl": "https://mediafusion.elfhosted.com/manifest.json"
     },
@@ -38,7 +38,7 @@
       "id": "torrentio",
       "name": "Torrentio",
       "version": "1.0.0",
-      "description": "مصدر التورنت الكلاسيكي للأنمي",
+      "description": "Classic torrent source for anime",
       "baseUrl": "https://torrentio.strem.fun",
       "manifestUrl": "https://torrentio.strem.fun/manifest.json"
     },
@@ -46,7 +46,7 @@
       "id": "absolute-cinema",
       "name": "Absolute Cinema",
       "version": "1.0.0",
-      "description": "إضافة أفلام 3D (SBS/OU) وكتالوجات الأنمي",
+      "description": "3D movies (SBS/OU) and anime catalogs",
       "baseUrl": "https://absolute-cinema.strem.fun",
       "manifestUrl": "https://absolute-cinema.strem.fun/manifest.json"
     },
@@ -54,7 +54,7 @@
       "id": "opensubtitles",
       "name": "OpenSubtitles v3",
       "version": "1.0.0",
-      "description": "ترجمات متعددة اللغات للأفلام والمسلسلات والأنمي (عربي، إنجليزي، فرنسي...)",
+      "description": "Multi-language subtitles for movies, series, and anime",
       "baseUrl": "https://opensubtitles-v3.strem.io",
       "manifestUrl": "https://opensubtitles-v3.strem.io/manifest.json"
     }
