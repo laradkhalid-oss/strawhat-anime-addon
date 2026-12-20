@@ -49,6 +49,14 @@
       "description": "إضافة أفلام 3D (SBS/OU) وكتالوجات الأنمي",
       "baseUrl": "https://absolute-cinema.strem.fun",
       "manifestUrl": "https://absolute-cinema.strem.fun/manifest.json"
+    },
+    {
+      "id": "opensubtitles",
+      "name": "OpenSubtitles v3",
+      "version": "1.0.0",
+      "description": "ترجمات متعددة اللغات للأفلام والمسلسلات والأنمي (عربي، إنجليزي، فرنسي...)",
+      "baseUrl": "https://opensubtitles.strem.fun",
+      "manifestUrl": "https://opensubtitles.strem.fun/manifest.json"
     }
   ]
 }
