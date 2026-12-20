@@ -55,8 +55,8 @@
       "name": "OpenSubtitles v3",
       "version": "1.0.0",
       "description": "ترجمات متعددة اللغات للأفلام والمسلسلات والأنمي (عربي، إنجليزي، فرنسي...)",
-      "baseUrl": "https://opensubtitles.strem.fun",
-      "manifestUrl": "https://opensubtitles.strem.fun/manifest.json"
+      "baseUrl": "https://opensubtitles-v3.strem.io",
+      "manifestUrl": "https://opensubtitles-v3.strem.io/manifest.json"
     }
   ]
 }
