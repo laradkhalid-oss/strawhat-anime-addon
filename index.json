@@ -66,5 +66,4 @@
       "description": "مصادر عربية للبث المباشر (أفلام، مسلسلات، أنمي، قنوات) من مستودع re-3arabi",
       "baseUrl": "https://github.com/laradkhalid-oss/strawhat-anime-addon/blob/main",
       "manifestUrl": "https://github.com/laradkhalid-oss/strawhat-anime-addon/blob/main/manifest.json"
-    },
-  ]
+    }]
