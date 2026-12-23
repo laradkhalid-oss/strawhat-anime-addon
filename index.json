@@ -58,5 +58,13 @@
       "baseUrl": "https://opensubtitles-v3.strem.io",
       "manifestUrl": "https://opensubtitles-v3.strem.io/manifest.json"
     }
+  ,
+    {
+      "id": "3arabi",
+      "name": "3arabi عربي",
+      "version": "1.0.0",
+      "description": "مصادر عربية للبث المباشر (أفلام، مسلسلات، أنمي، قنوات) من مستودع re-3arabi",
+      "baseUrl": "https://github.com/laradkhalid-oss/strawhat-anime-addon/blob/main",
+      "manifestUrl": "https://github.com/laradkhalid-oss/strawhat-anime-addon/blob/main/manifest.json"
+    },
   ]
-}
