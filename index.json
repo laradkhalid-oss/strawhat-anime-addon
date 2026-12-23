@@ -1,69 +1,62 @@
 {
-  "version": 1,
-  "name": "Straw Hat Anime Addons",
-  "extensions": [
-    {
-      "id": "anime-kitsu",
-      "name": "Anime Kitsu",
-      "version": "1.0.0",
-      "description": "Core anime catalog with kitsu:ID support",
-      "baseUrl": "https://anime-kitsu.strem.fun",
-      "manifestUrl": "https://anime-kitsu.strem.fun/manifest.json"
-    },
-    {
-      "id": "aiostreams",
-      "name": "AIOStreams",
-      "version": "1.0.0",
-      "description": "Comprehensive stream aggregator for anime",
-      "baseUrl": "https://aiostreams.elfhosted.com/stremio",
-      "manifestUrl": "https://aiostreams.elfhosted.com/stremio/manifest.json"
-    },
-    {
-      "id": "comet",
-      "name": "Comet",
-      "version": "1.0.0",
-      "description": "Fast stream source supporting Kitsu IDs",
-      "baseUrl": "https://comet.feels.legal",
-      "manifestUrl": "https://comet.feels.legal/manifest.json"
-    },
-    {
-      "id": "mediafusion",
-      "name": "MediaFusion",
-      "version": "1.0.0",
-      "description": "Broad multi-language stream source",
-      "baseUrl": "https://mediafusion.elfhosted.com",
-      "manifestUrl": "https://mediafusion.elfhosted.com/manifest.json"
-    },
-    {
-      "id": "torrentio",
-      "name": "Torrentio",
-      "version": "1.0.0",
-      "description": "Classic torrent source for anime",
-      "baseUrl": "https://torrentio.strem.fun",
-      "manifestUrl": "https://torrentio.strem.fun/manifest.json"
-    },
-    {
-      "id": "absolute-cinema",
-      "name": "Absolute Cinema",
-      "version": "1.0.0",
-      "description": "3D movies (SBS/OU) and anime catalogs",
-      "baseUrl": "https://absolute-cinema.strem.fun",
-      "manifestUrl": "https://absolute-cinema.strem.fun/manifest.json"
-    },
-    {
-      "id": "opensubtitles",
-      "name": "OpenSubtitles v3",
-      "version": "1.0.0",
-      "description": "Multi-language subtitles for movies, series, and anime",
-      "baseUrl": "https://opensubtitles-v3.strem.io",
-      "manifestUrl": "https://opensubtitles-v3.strem.io/manifest.json"
-    }
-  ,
-    {
-      "id": "3arabi",
-      "name": "3arabi عربي",
-      "version": "1.0.0",
-      "description": "مصادر عربية للبث المباشر (أفلام، مسلسلات، أنمي، قنوات) من مستودع re-3arabi",
-      "baseUrl": "https://github.com/laradkhalid-oss/strawhat-anime-addon/blob/main",
-      "manifestUrl": "https://github.com/laradkhalid-oss/strawhat-anime-addon/blob/main/manifest.json"
-    }]
+    "extensions":  [
+                       {
+                           "id":  "anime-kitsu",
+                           "name":  "Anime Kitsu",
+                           "description":  "Core anime catalog with kitsu:ID support",
+                           "manifestUrl":  "https://anime-kitsu.strem.fun/manifest.json",
+                           "baseUrl":  "https://anime-kitsu.strem.fun",
+                           "version":  "1.0.0"
+                       },
+                       {
+                           "id":  "aiostreams",
+                           "name":  "AIOStreams",
+                           "description":  "Comprehensive stream aggregator for anime",
+                           "manifestUrl":  "https://aiostreams.elfhosted.com/stremio/manifest.json",
+                           "baseUrl":  "https://aiostreams.elfhosted.com/stremio",
+                           "version":  "1.0.0"
+                       },
+                       {
+                           "id":  "comet",
+                           "name":  "Comet",
+                           "description":  "Fast stream source supporting Kitsu IDs",
+                           "manifestUrl":  "https://comet.feels.legal/manifest.json",
+                           "baseUrl":  "https://comet.feels.legal",
+                           "version":  "1.0.0"
+                       },
+                       {
+                           "id":  "mediafusion",
+                           "name":  "MediaFusion",
+                           "description":  "Broad multi-language stream source",
+                           "manifestUrl":  "https://mediafusion.elfhosted.com/manifest.json",
+                           "baseUrl":  "https://mediafusion.elfhosted.com",
+                           "version":  "1.0.0"
+                       },
+                       {
+                           "id":  "torrentio",
+                           "name":  "Torrentio",
+                           "description":  "Classic torrent source for anime",
+                           "manifestUrl":  "https://torrentio.strem.fun/manifest.json",
+                           "baseUrl":  "https://torrentio.strem.fun",
+                           "version":  "1.0.0"
+                       },
+                       {
+                           "id":  "absolute-cinema",
+                           "name":  "Absolute Cinema",
+                           "description":  "3D movies (SBS/OU) and anime catalogs",
+                           "manifestUrl":  "https://absolute-cinema.strem.fun/manifest.json",
+                           "baseUrl":  "https://absolute-cinema.strem.fun",
+                           "version":  "1.0.0"
+                       },
+                       {
+                           "id":  "opensubtitles",
+                           "name":  "OpenSubtitles v3",
+                           "description":  "Multi-language subtitles for movies, series, and anime",
+                           "manifestUrl":  "https://opensubtitles-v3.strem.io/manifest.json",
+                           "baseUrl":  "https://opensubtitles-v3.strem.io",
+                           "version":  "1.0.0"
+                       }
+                   ],
+    "name":  "Straw Hat Anime Addons",
+    "version":  1
+}
