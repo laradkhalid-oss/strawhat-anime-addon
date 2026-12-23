@@ -58,11 +58,11 @@
                        },
                        {
                            "id":  "3arabi",
-                           "name":  "3arabi عربي",
-                           "version":  "1.0.0",
-                           "description":  "مصادر عربية للبث المباشر (أفلام ومسلسلات) من مستودع re-3arabi",
-                           "baseUrl":  "https://re-3arabi.vercel.app",
-                           "manifestUrl":  "https://re-3arabi.vercel.app/manifest.json"
+                           "name":  "3arabi عربي (41+ مصدر)",
+                           "version":  "2.0.0",
+                           "description":  "المصادر العربية الكاملة من مستودع re-3arabi: أفلام، مسلسلات، أنمي، قنوات مباشرة",
+                           "baseUrl":  "https://re-3arabi-stremio.vercel.app",
+                           "manifestUrl":  "https://re-3arabi-stremio.vercel.app/manifest.json"
                        }
                    ],
     "name":  "Straw Hat Anime Addons",
