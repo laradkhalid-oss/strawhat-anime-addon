@@ -55,6 +55,14 @@
                            "manifestUrl":  "https://opensubtitles-v3.strem.io/manifest.json",
                            "baseUrl":  "https://opensubtitles-v3.strem.io",
                            "version":  "1.0.0"
+                       },
+                       {
+                           "id":  "3arabi",
+                           "name":  "3arabi عربي",
+                           "version":  "1.0.0",
+                           "description":  "مصادر عربية للبث المباشر (أفلام ومسلسلات) من مستودع re-3arabi",
+                           "baseUrl":  "https://re-3arabi.vercel.app",
+                           "manifestUrl":  "https://re-3arabi.vercel.app/manifest.json"
                        }
                    ],
     "name":  "Straw Hat Anime Addons",
