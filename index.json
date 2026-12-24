@@ -55,6 +55,14 @@
                            "manifestUrl":  "https://opensubtitles-v3.strem.io/manifest.json",
                            "baseUrl":  "https://opensubtitles-v3.strem.io",
                            "version":  "1.0.0"
+                       },
+                       {
+                           "id":  "3arabi",
+                           "name":  "3rabi Anime (عربي أنمي)",
+                           "version":  "3.0.0",
+                           "description":  "8 anime providers from re-3arabi: Anime4up, Anime3rb, Witanime, Animerco, AnimeWitcher, Bristege, Carateen, Dima Toon",
+                           "baseUrl":  "https://re-3arabi-stremio-98ts.vercel.app",
+                           "manifestUrl":  "https://re-3arabi-stremio-98ts.vercel.app/manifest.json"
                        }
                    ],
     "name":  "Straw Hat Anime Addons",
