@@ -17,22 +17,6 @@
                            "version":  "1.0.0"
                        },
                        {
-                           "id":  "comet",
-                           "name":  "Comet",
-                           "description":  "Fast stream source supporting Kitsu IDs",
-                           "manifestUrl":  "https://comet.feels.legal/manifest.json",
-                           "baseUrl":  "https://comet.feels.legal",
-                           "version":  "1.0.0"
-                       },
-                       {
-                           "id":  "mediafusion",
-                           "name":  "MediaFusion",
-                           "description":  "Broad multi-language stream source",
-                           "manifestUrl":  "https://mediafusion.elfhosted.com/manifest.json",
-                           "baseUrl":  "https://mediafusion.elfhosted.com",
-                           "version":  "1.0.0"
-                       },
-                       {
                            "id":  "torrentio",
                            "name":  "Torrentio",
                            "description":  "Classic torrent source for anime",
