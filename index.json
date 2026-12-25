@@ -71,6 +71,14 @@
                            "description":  "AniList progress tracking addon",
                            "baseUrl":  "https://7a625ac658ec-animeo.baby-beamup.club",
                            "manifestUrl":  "https://7a625ac658ec-animeo.baby-beamup.club/manifest.json"
+                       },
+                       {
+                           "id":  "aiometadata",
+                           "name":  "AIOMetadata",
+                           "version":  "4.3.2",
+                           "description":  "Anime metadata and catalogs from MyAnimeList, Kitsu, AniList, AniDB (powered by AIOMetadata)",
+                           "baseUrl":  "https://aiometadata.elfhosted.com/stremio/914f80fb-29a2-428d-90eb-146e3c3593af",
+                           "manifestUrl":  "https://aiometadata.elfhosted.com/stremio/914f80fb-29a2-428d-90eb-146e3c3593af/manifest.json"
                        }
                    ],
     "name":  "Straw Hat Anime Addons",
