@@ -55,6 +55,22 @@
                            "manifestUrl":  "https://opensubtitles-v3.strem.io/manifest.json",
                            "baseUrl":  "https://opensubtitles-v3.strem.io",
                            "version":  "1.0.0"
+                       },
+                       {
+                           "id":  "anime-catalogs",
+                           "name":  "Anime Catalogs",
+                           "version":  "1.0.0",
+                           "description":  "Anime catalogs from MyAnimeList, AniDB, AniList, Kitsu with dubbed filter",
+                           "baseUrl":  "https://1fe84bc728af-stremio-anime-catalogs.baby-beamup.club",
+                           "manifestUrl":  "https://1fe84bc728af-stremio-anime-catalogs.baby-beamup.club/manifest.json"
+                       },
+                       {
+                           "id":  "animeo",
+                           "name":  "Animeo",
+                           "version":  "1.0.0",
+                           "description":  "AniList progress tracking addon",
+                           "baseUrl":  "https://7a625ac658ec-animeo.baby-beamup.club",
+                           "manifestUrl":  "https://7a625ac658ec-animeo.baby-beamup.club/manifest.json"
                        }
                    ],
     "name":  "Straw Hat Anime Addons",
